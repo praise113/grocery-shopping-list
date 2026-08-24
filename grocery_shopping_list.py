@@ -40,12 +40,52 @@ def remove_item():
             print("Invalid input. Please enter a valid number.")
         except IndexError:
             print("Invalid item number does not exist.")
+
+def edit_item():
+    if len(shopping_list) == 0:
+        print("No items to edit.")
+    else:
+        for i, item in enumerate(shopping_list, start=1):
+            print(f"{i}. {item}")
+
+        try:
+            edit = int(input("Enter the number of the item to edit: "))
+            new_item = input("Enter the new item: ")
+            shopping_list[edit - 1] = new_item
+            print("Item updated successfully.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+        except IndexError:
+            print("Invalid item number does not exist.")
+
+def search_item():
+    if len(shopping_list) == 0:
+        print("No items to search.")
+    else:
+        for i, item in enumerate(shopping_list, start=1):
+            print(f"{i}. {item}")
+
+        try:
+            search = int(input("Enter the number of the item to search: "))
+            searched_item = shopping_list[search - 1]
+            print(f"Item found: {searched_item}")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+        except IndexError:
+            print("Invalid item number does not exist.")
+
+def clear_list():
+    shopping_list.clear()
+    print("Shopping list cleared.")
 while True:
     print("\n=== Grocery Shopping List ===")
     print("1. View Shopping List")
     print("2. Add Item")
     print("3. Remove Item")
-    print("4. Exit")
+    print("4. Edit Item")
+    print("5. Search Item")
+    print("6. Clear List")
+    print("7. Exit")
 
     choice = input("Choose what you want to do: ")
 
@@ -59,6 +99,15 @@ while True:
         remove_item()
 
     elif choice == "4":
+        edit_item()
+
+    elif choice == "5":
+        search_item()
+
+    elif choice == "6":
+        clear_list()
+
+    elif choice == "7":
         print("Exiting the program.")
         break
 
